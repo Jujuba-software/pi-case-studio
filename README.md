@@ -8,6 +8,8 @@ The base and grille lid are adapted from **jeepers01**’s original
 [Raspberry Pi 5 PCIe NVMe Case for Waveshare M.2 HAT+](https://www.thingiverse.com/thing:6489077).
 See the [model attribution and license](MODEL-LICENSE.md).
 
+Generative AI assisted the creation of the enclosure models.
+
 The browser-based Case Studio follows the [hwkit](https://codeberg.org/AlexanderSidorenko/hwkit)
 approach to interactive hardware previews.
 
@@ -45,10 +47,6 @@ Raspberry Pi 5 with a P33 PoE and NVMe HAT, an installed SSD and a two-color
 | Assembled case | SSD and side ports | SSD, Ethernet and USB ports |
 | --- | --- | --- |
 | ![Assembled Pi 5 enclosure with orange RPI5-03 lid text](docs/photos/pi5-assembled.webp) | ![Pi 5 with the lid off, showing the SSD above the USB-C and micro-HDMI ports](docs/photos/pi5-side-ports.webp) | ![Pi 5 with the lid off, showing the SSD, Ethernet jack and two USB stacks](docs/photos/pi5-ssd-and-end-ports.webp) |
-
-*The build photos are AI-retouched for studio lighting and backgrounds. Small
-hardware and surface details may differ. SSD labels were obscured. See the CAD
-previews for enclosure geometry.*
 
 ## CAD previews
 
