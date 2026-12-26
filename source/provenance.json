@@ -1,0 +1,11 @@
+{
+  "author": "jeepers01",
+  "model": "Raspberry Pi 5 PCIe NVMe Case for Waveshare M.2 HAT+",
+  "url": "https://www.thingiverse.com/thing:6489077",
+  "license_as_supplied": "Creative Commons - Attribution - Non-Commercial - Share Alike",
+  "geometry_inputs_sha256": {
+    "Top_Cover_Grille_Waveshare_v27.step": "1a9650b82dab12e7b26f70a95fe1c730a00246e41552d81940b035099f13dbd8",
+    "Waveshare_Case_No_SD_v28.step": "f19396a22a51557f267bcd3189be04de4d79c889079534409fc428d9593dac69",
+    "Waveshare_Case_With_SD_v28_with_round_button.step": "c82e07afc6985bc66ae85b5da3b4234a1a085b39e1b61845f344fa57522e8e6a"
+  }
+}

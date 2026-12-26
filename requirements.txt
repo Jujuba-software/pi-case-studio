@@ -1,0 +1,2 @@
+# Native CAD and mesh generation (Python >= 3.11)
+cadquery==2.8.0

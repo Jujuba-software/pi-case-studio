@@ -1,0 +1,4 @@
+# Preserve the exact upstream STEP files, including their original line endings.
+/source/*.step -text -diff
+/source/boards/*.step -text -diff
+/output/step/** -diff

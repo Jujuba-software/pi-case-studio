@@ -1,0 +1,439 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT. Built by scripts/build_studio.py. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raspberry Pi Case Studio</title>
+<style>
+:root{color-scheme:light;--ink:#192b34;--muted:#4c6470;--line:#d3dfe2;--accent:#006e7c;--paper:#f5f8f8;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1440px;margin:auto;padding:clamp(18px,4vw,52px)}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;margin-bottom:20px}
+h1{font-size:clamp(24px,3vw,40px);font-weight:690;letter-spacing:-.04em;line-height:1.1;margin:0}
+.source{margin:0;color:var(--muted);overflow-wrap:anywhere}
+header a,footer a{color:var(--accent);text-underline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 254px;gap:16px;align-items:start}
+.stage,.panel{background:var(--white);border:1px solid var(--line);border-radius:16px}
+.stage{position:relative;overflow:hidden;min-height:510px;height:min(68vh,770px);background:radial-gradient(circle at 48% 45%,#fff 8%,#e6eff1 100%)}
+canvas,.fallback{position:absolute;inset:0;width:100%;height:100%}
+canvas{touch-action:none;cursor:grab;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+.fallback{object-fit:contain}
+.stage-tools{position:absolute;right:14px;bottom:14px;display:flex;gap:5px}
+.stage-tools button{font-size:18px;line-height:1;width:40px;height:40px;padding:0}
+.panel{padding:17px 16px}
+.group+.group{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.label{display:block;margin:0 0 8px;font-size:14px;font-weight:660}
+select,button{font:inherit;color:var(--ink);background:var(--white);border:1px solid #afc2c8;border-radius:8px;min-height:38px}
+select{width:100%;padding:6px 9px}
+button{cursor:pointer;padding:6px 8px}
+button:hover{background:#eaf5f6}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #00828f;outline-offset:2px}
+button[aria-pressed="true"]{color:#065662;background:#e0f2f3;border-color:#5fabb3}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+output,.hint,footer{color:var(--muted);font-size:13px}
+input[type="range"]{width:100%;margin:3px 0 5px;accent-color:var(--accent)}
+input[type="checkbox"]{accent-color:var(--accent)}
+.hint{margin:6px 0 0}
+.hint.fit-warning{padding:8px;border-radius:6px;color:#714405;background:#fff3dc}
+.check{display:flex;gap:6px;align-items:center;min-height:36px}
+.legend{display:flex;gap:11px 16px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;background:var(--swatch)}
+footer{margin-top:17px}
+footer details{margin-top:8px}
+footer pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.message{position:absolute;left:12px;bottom:12px;margin:0;padding:8px 11px;background:var(--white);border-radius:8px;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:750px){
+  .layout{grid-template-columns:1fr}
+  .stage{min-height:310px;height:52vh}
+  .panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .group+.group{margin:0;padding:0;border:0}
+  .group:last-child{grid-column:1/-1}
+}
+@media(max-width:360px){.panel{grid-template-columns:1fr}.group:last-child{grid-column:auto}}
+</style>
+<link rel="stylesheet" href="./studio.css">
+</head>
+<body class="studio">
+<main>
+  <header>
+    <h1>Raspberry Pi Case Studio</h1>
+    <p class="source">__SOURCE__</p>
+  </header>
+  <div class="layout">
+    __STUDIO_CONTROLS__
+    <section aria-label="Model">
+      <div class="stage" id="stage">
+        <img id="fallback" class="fallback" src="__PREVIEW__" alt="Static case render showing the Mega4 ports and rear microSD slot">
+        <canvas id="model" tabindex="0" hidden aria-label="3D enclosure. Drag or use arrow keys to rotate. Scroll or use plus and minus to zoom."></canvas>
+        <output class="model-caption" id="studio-dimensions"></output>
+        <div class="stage-tools" id="zoom-tools" hidden>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        </div>
+        <p class="message" id="message"><span id="message-text">Interactive view requires WebGL 2.</span> __PREVIEW_NOTE__</p>
+      </div>
+      <div class="legend" id="legend" hidden>
+        <span data-role="shell"><i style="--swatch:#56666f"></i>Shell</span>
+        <span data-role="lid"><i style="--swatch:#7b9eaf"></i>Lid</span>
+        <span data-role="floor"><i style="--swatch:#8a9da5"></i>Removable floor</span>
+        <span data-role="led"><i style="--swatch:#38b9d1"></i>MMU LED windows</span>
+        <span data-role="logo" hidden><i style="--swatch:#68bdde"></i>MMU logo</span>
+        <span data-role="pi"><i style="--swatch:#2c894f"></i>Raspberry Pi PCB</span>
+        <span data-role="hub"><i style="--swatch:#353c47"></i>Mega4 PCB</span>
+        <span data-role="hat"><i style="--swatch:#326ba8"></i>PoE HAT</span>
+        <span data-role="standoff"><i style="--swatch:#c49950"></i>HAT standoffs</span>
+        <span data-role="riser"><i style="--swatch:#c49950"></i>Mega4 risers</span>
+        <span data-role="screw"><i style="--swatch:#959ca3"></i>Mounting screws</span>
+        <span data-role="port"><i style="--swatch:#a4aab2"></i>Board components</span>
+        <span data-role="bridge"><i style="--swatch:#a69d8e"></i>MEGA4 USB bridge</span>
+      </div>
+    </section>
+    <aside id="panel" class="panel" aria-label="Viewer controls">
+      <div class="group">
+        <div id="preset-control">
+          <label class="label" for="variant">Preset</label>
+          <select id="variant"></select>
+        </div>
+        <label class="check"><input id="show-shell" type="checkbox" checked> Show shell</label>
+        <label class="check"><input id="show-lid" type="checkbox" checked> Show lid</label>
+        <label class="check" id="board-control" hidden><input id="show-boards" type="checkbox"> Show boards and hardware</label>
+        <label class="check" id="bridge-control" hidden><input id="show-bridge" type="checkbox" aria-describedby="bridge-warning"> MEGA4 USB bridge</label>
+        <p class="hint fit-warning" id="bridge-warning" role="status" hidden></p>
+        <p class="hint" id="fit-note" hidden></p>
+      </div>
+      <div class="group">
+        <div class="label">View</div>
+        <div class="views">
+          <button type="button" data-view="rear" aria-pressed="true">Rear USB</button>
+          <button type="button" data-view="front" aria-pressed="false">Front I/O</button>
+          <button type="button" data-view="power" aria-pressed="false">USB-C side</button>
+          <button type="button" data-view="under" aria-pressed="false">Underside</button>
+        </div>
+        <p class="hint">Drag to rotate. Scroll or use + and − to zoom.</p>
+      </div>
+      <div class="group">
+        <div class="row">
+          <label class="label" for="explode">Explode</label>
+          <output id="explode-value" for="explode">0 mm</output>
+        </div>
+        <input type="range" id="explode" min="0" max="40" value="0" step="1" aria-describedby="explode-help">
+        <p class="hint" id="explode-help">Spread the case layers vertically and slide the USB bridge out sideways. Return to zero for the installed view.</p>
+      </div>
+    </aside>
+  </div>
+  <footer>Original case by <a href="https://www.thingiverse.com/thing:6489077">jeepers01</a>. Enclosure geometry is shared under Creative Commons Attribution–NonCommercial–ShareAlike. Viewer code is MIT licensed.
+    <details><summary>Raspberry Pi 5 reference model license</summary><pre>__PI5_LICENSE__</pre></details>
+    <p><a href="./third-party/">Open CASCADE and browser dependency notices</a></p>
+  </footer>
+</main>
+<script type="application/json" id="mesh-data">__MESHES__</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const canvas = $("model");
+const gl = canvas.getContext("webgl2", {alpha: true, antialias: true});
+if (gl) {
+  try { start(); }
+  catch (failure) {
+    console.error(failure);
+    $("message-text").textContent = "Interactive view could not start.";
+  }
+} else {
+  document.querySelectorAll("#panel button, #panel input, #panel select").forEach(control => control.disabled = true);
+}
+
+function start() {
+  const vs = `#version 300 es
+  in vec3 point;
+  uniform vec3 right, up, toward, center, offset;
+  uniform vec2 scale;
+  uniform float reach;
+  out vec3 world;
+  void main(){
+    world = point + offset;
+    vec3 p = world - center;
+    gl_Position = vec4(dot(right,p)*scale.x, dot(up,p)*scale.y, -dot(toward,p)/reach, 1.);
+  }`;
+  const fs = `#version 300 es
+  precision highp float;
+  in vec3 world;
+  out vec4 pixel;
+  uniform vec3 color, toward;
+  void main(){
+    vec3 n = normalize(cross(dFdx(world), dFdy(world)));
+    vec3 key = normalize(vec3(-.55,.35,1.));
+    vec3 fill = normalize(vec3(.55,-.8,.35));
+    float lit = .50 + .40*max(dot(n,key),0.) + .16*max(dot(n,fill),0.);
+    float rim = .06 * pow(1.-max(dot(n,toward),0.),2.);
+    pixel = vec4(color*lit + rim, 1.);
+  }`;
+  function makeShader(kind, source) {
+    const shader = gl.createShader(kind);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      throw Error(gl.getShaderInfoLog(shader));
+    }
+    return shader;
+  }
+  const program = gl.createProgram();
+  gl.attachShader(program, makeShader(gl.VERTEX_SHADER, vs));
+  gl.attachShader(program, makeShader(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    throw Error(gl.getProgramInfoLog(program));
+  }
+  gl.useProgram(program);
+  const position = gl.getAttribLocation(program, "point");
+  const uniform = {};
+  for (const key of ["right","up","toward","center","offset","scale","reach","color"]) {
+    uniform[key] = gl.getUniformLocation(program, key);
+  }
+  const source = JSON.parse($("mesh-data").textContent);
+  window.caseStudioData = source;
+  const variants = new Map(source.variants.map(variant => [variant.id, variant]));
+  for (const variant of source.variants) $("variant").add(new Option(variant.label, variant.id));
+  const bufferCache = new Map();
+  function decode(data, ArrayType) {
+    const binary = atob(data);
+    const bytes = new Uint8Array(binary.length);
+    for (let i=0; i<binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new ArrayType(bytes.buffer);
+  }
+  function upload(name) {
+    if (bufferCache.has(name)) return bufferCache.get(name);
+    const mesh = source.meshes[name];
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const vertexBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, typeof mesh.points === "string" ? decode(mesh.points, Float32Array) : mesh.points, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 3, gl.FLOAT, false, 0, 0);
+    const indexBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
+    const indices = typeof mesh.faces === "string" ? decode(mesh.faces, Uint32Array) : mesh.faces;
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+    const part = {vao, vertexBuffer, indexBuffer, count:indices.length};
+    bufferCache.set(name, part);
+    return part;
+  }
+  const palette = {
+    shell:[.36,.43,.47], lid:[.48,.64,.71], floor:[.55,.63,.67], led:[.22,.73,.84], logo:[.20,.66,.85],
+    pi:[.17,.54,.31], hub:[.21,.24,.28], port:[.64,.67,.71], bridge:[.65,.62,.57],
+    hat:[.20,.42,.66], standoff:[.77,.60,.31], riser:[.77,.60,.31], screw:[.58,.61,.64],
+  };
+  const visibility = {
+    shell:"show-shell", led:"show-shell", lid:"show-lid", logo:"show-lid",
+    pi:"show-boards", hub:"show-boards", port:"show-boards", bridge:"show-bridge",
+    hat:"show-boards", standoff:"show-boards", riser:"show-boards", screw:"show-boards",
+  };
+  const presets = {rear:[2.34,.37],front:[0,.10],power:[-1.16,.27],under:[2.24,-1.09]};
+  let [azimuth,elevation] = presets.rear;
+  let zoom = 1;
+  let activeView = "rear";
+  let frame = 0;
+  let dragging = null;
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.CULL_FACE);
+  gl.clearColor(0,0,0,0);
+
+  let generated = [];
+  function caseParts() {
+    const stock = variants.get($("variant").value).parts;
+    const replaced = new Set(generated.map(part => part.role));
+    replaced.add("lid");
+    return [...stock.filter(part => !replaced.has(part.role)), ...generated];
+  }
+
+  function visibleParts() {
+    return caseParts().filter(part => {
+      const control = visibility[part.role];
+      return !control || $(control).checked;
+    });
+  }
+
+  function layerOffsets(shown, gap) {
+    const layers = new Set(shown.map(part => part.layer || part.role));
+    const hub = layers.has("hub") ? -gap : 0;
+    const floor = hub - (layers.has("floor") ? gap : 0);
+    const pi = layers.has("pi") ? gap : 0;
+    const hat = pi + (layers.has("hat") ? gap : 0);
+    const topScrews = hat + (layers.has("topScrews") ? gap : 0);
+    return {
+      bottomScrews:floor-gap, floor, hub, riser:(hub+pi)/2,
+      shell:0, led:0, pi, standoff:(pi+hat)/2, hat, topScrews, lid:topScrews+gap,
+    };
+  }
+
+  function draw() {
+    frame = 0;
+    const {width,height} = canvas.getBoundingClientRect();
+    const density = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(width*density));
+    const h = Math.max(1, Math.round(height*density));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width=w;
+      canvas.height=h;
+    }
+    gl.viewport(0,0,w,h);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const c = Math.cos(elevation), s = Math.sin(elevation);
+    const ca = Math.cos(azimuth), sa = Math.sin(azimuth);
+    gl.uniform3f(uniform.right,-sa,ca,0);
+    gl.uniform3f(uniform.up,-ca*s,-sa*s,c);
+    gl.uniform3f(uniform.toward,ca*c,sa*c,s);
+    const shown = visibleParts();
+    if (!shown.length) return;
+    const gap = Number($("explode").value);
+    const offsets = layerOffsets(shown, gap);
+    const offsetFor = part => part.role === "bridge" ? [gap,0,0] : [0,0,offsets[part.layer || part.role]];
+    // Fit the same translated bounds that WebGL draws.
+    const low = [Infinity,Infinity,Infinity], high = [-Infinity,-Infinity,-Infinity];
+    for (const part of shown) {
+      const mesh = source.meshes[part.mesh];
+      const shift = offsetFor(part);
+      for (let axis=0; axis<3; axis++) {
+        low[axis] = Math.min(low[axis], mesh.min[axis] + shift[axis]);
+        high[axis] = Math.max(high[axis], mesh.max[axis] + shift[axis]);
+      }
+    }
+    gl.uniform3f(uniform.center,...low.map((value,axis) => (value+high[axis])/2));
+    const fit = Math.hypot(...low.map((value,axis) => high[axis]-value))/2;
+    gl.uniform2f(uniform.scale,zoom/fit*Math.min(1,h/w),zoom/fit*Math.min(1,w/h));
+    gl.uniform1f(uniform.reach,3*fit);
+    for (const part of shown) {
+      const buffers = upload(part.mesh);
+      gl.bindVertexArray(buffers.vao);
+      gl.uniform3f(uniform.offset,...offsetFor(part));
+      gl.uniform3fv(uniform.color,part.color || palette[part.role]);
+      gl.drawElements(gl.TRIANGLES,buffers.count,gl.UNSIGNED_INT,0);
+    }
+  }
+  function refresh() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function updateViews() {
+    document.querySelectorAll("[data-view]").forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.view === activeView));
+    });
+  }
+  function adjustZoom(factor) {
+    zoom = Math.min(4,Math.max(.57,zoom*factor));
+    refresh();
+  }
+  function orbit(dx,dy) {
+    activeView = "";
+    updateViews();
+    azimuth -= dx*.009;
+    elevation = Math.max(-1.52,Math.min(1.52,elevation + dy*.009));
+    refresh();
+  }
+  document.querySelectorAll("[data-view]").forEach(btn => btn.addEventListener("click",() => {
+    activeView = btn.dataset.view;
+    [azimuth,elevation] = presets[activeView];
+    zoom = 1;
+    updateViews();
+    refresh();
+  }));
+  function showParts() {
+    const roles = new Set(visibleParts().map(part => part.role));
+    document.querySelectorAll("[data-role]").forEach(item => item.hidden = !roles.has(item.dataset.role));
+    refresh();
+  }
+  function showVariant() {
+    const roles = new Set(caseParts().map(part => part.role));
+    const variant = variants.get($("variant").value);
+    const bridge = roles.has("bridge");
+    $("board-control").hidden = ![...roles].some(role => visibility[role] === "show-boards");
+    $("bridge-control").hidden = !bridge;
+    const offsetBoard = bridge && {"pi3b-plus": "Pi 3B+", pi5: "Pi 5"}[variant.board];
+    $("bridge-warning").hidden = !offsetBoard;
+    $("bridge-warning").textContent = offsetBoard
+      ? `The stock MEGA4 bridge is about 2 mm out of alignment on ${offsetBoard}. Expect a poor fit.`
+      : "";
+    $("fit-note").hidden = $("board-control").hidden && !bridge;
+    $("fit-note").textContent = bridge
+      ? "The bridge model approximates the stock adapter seated on the Mega4."
+      : "Nominal board and connector fit models.";
+    showParts();
+  }
+  function clearGenerated() {
+    for (const part of generated) {
+      const buffers = bufferCache.get(part.mesh);
+      if (buffers) {
+        gl.deleteVertexArray(buffers.vao);
+        gl.deleteBuffer(buffers.vertexBuffer);
+        gl.deleteBuffer(buffers.indexBuffer);
+        bufferCache.delete(part.mesh);
+      }
+      delete source.meshes[part.mesh];
+    }
+    generated = [];
+  }
+  $("variant").addEventListener("change", () => {
+    clearGenerated();
+    showVariant();
+  });
+  document.addEventListener("case-preview", event => {
+    clearGenerated();
+    generated = event.detail.map(({mesh, ...part}, i) => {
+      const key = `generated-${i}`;
+      source.meshes[key] = mesh;
+      return {...part, mesh:key, layer:part.role === "logo" ? "lid" : part.role};
+    });
+    showVariant();
+  });
+  $("explode").addEventListener("input", () => {
+    $("explode-value").textContent = `${$("explode").value} mm`;
+    refresh();
+  });
+  for (const control of new Set(Object.values(visibility))) {
+    $(control).addEventListener("change", showParts);
+  }
+  $("zoom-in").addEventListener("click", () => adjustZoom(1.18));
+  $("zoom-out").addEventListener("click", () => adjustZoom(1/1.18));
+  canvas.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    adjustZoom(Math.exp(-Math.sign(event.deltaY)*.11));
+  }, {passive:false});
+  canvas.addEventListener("pointerdown",(event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    dragging = [event.clientX,event.clientY];
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointermove",(event) => {
+    if (!dragging || !event.isPrimary) return;
+    orbit(event.clientX-dragging[0],event.clientY-dragging[1]);
+    dragging = [event.clientX,event.clientY];
+  });
+  for (const name of ["pointerup","pointercancel","lostpointercapture"]) {
+    canvas.addEventListener(name,() => { dragging = null; });
+  }
+  canvas.addEventListener("keydown",(event) => {
+    const directions = {ArrowLeft:[-13,0],ArrowRight:[13,0],ArrowUp:[0,13],ArrowDown:[0,-13]};
+    if (directions[event.key]) orbit(...directions[event.key]);
+    else if (event.key === "+" || event.key === "=") adjustZoom(1.18);
+    else if (event.key === "-") adjustZoom(1/1.18);
+    else return;
+    event.preventDefault();
+  });
+  canvas.hidden = false;
+  showVariant();
+  draw();
+  $("fallback").hidden = true;
+  $("message").hidden = true;
+  $("zoom-tools").hidden = false;
+  $("legend").hidden = false;
+  new ResizeObserver(refresh).observe($("stage"));
+}
+</script>
+<script type="module" src="./studio.js"></script>
+</body>
+</html>

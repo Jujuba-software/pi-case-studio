@@ -1,0 +1,258 @@
+{
+  "p33-mega4-with-hub": {
+    "label": "Pi 5 \u00b7 P33 + Mega4",
+    "board": "pi5",
+    "hat": "p33",
+    "hub": "mega4",
+    "parts": [
+      "p33-mega4-base",
+      "lid-open",
+      "mega4-floor"
+    ],
+    "print_files": [
+      "pi5b-p33-base-mega4.3mf",
+      "pi5b-p33-lid.3mf",
+      "mega4-floor.3mf"
+    ],
+    "mmu_base": "p33-mega4-base-mmu"
+  },
+  "p33": {
+    "label": "Pi 5 \u00b7 P33",
+    "board": "pi5",
+    "hat": "p33",
+    "hub": "none",
+    "parts": [
+      "p33-base",
+      "lid-open"
+    ],
+    "print_files": [
+      "pi5b-p33-base.3mf",
+      "pi5b-p33-lid.3mf"
+    ],
+    "mmu_base": "p33-base-mmu"
+  },
+  "pi5-none-mega4": {
+    "label": "Pi 5 \u00b7 bare board + Mega4",
+    "board": "pi5",
+    "hat": "none",
+    "hub": "mega4",
+    "parts": [
+      "pi5-mega4-base",
+      "lid-pi5",
+      "mega4-floor"
+    ],
+    "print_files": [
+      "pi5b-base-mega4.3mf",
+      "pi5b-lid.3mf",
+      "mega4-floor.3mf"
+    ],
+    "mmu_base": "pi5-mega4-base-mmu"
+  },
+  "pi5-none": {
+    "label": "Pi 5 \u00b7 bare board",
+    "board": "pi5",
+    "hat": "none",
+    "hub": "none",
+    "parts": [
+      "pi5-base",
+      "lid-pi5"
+    ],
+    "print_files": [
+      "pi5b-base.3mf",
+      "pi5b-lid.3mf"
+    ],
+    "mmu_base": "pi5-base-mmu"
+  },
+  "pi4b-none-mega4": {
+    "label": "Pi 4B \u00b7 bare board + Mega4",
+    "board": "pi4b",
+    "hat": "none",
+    "hub": "mega4",
+    "parts": [
+      "pi4b-mega4-base",
+      "lid-pi4b",
+      "mega4-floor"
+    ],
+    "print_files": [
+      "pi4b-waveshare-base-mega4.3mf",
+      "pi4b-waveshare-lid.3mf",
+      "mega4-floor.3mf"
+    ],
+    "mmu_base": "pi4b-mega4-base-mmu"
+  },
+  "pi4b-none": {
+    "label": "Pi 4B \u00b7 bare board",
+    "board": "pi4b",
+    "hat": "none",
+    "hub": "none",
+    "parts": [
+      "pi4b-base",
+      "lid-pi4b"
+    ],
+    "print_files": [
+      "pi4b-waveshare-base.3mf",
+      "pi4b-waveshare-lid.3mf"
+    ],
+    "mmu_base": "pi4b-base-mmu"
+  },
+  "pi4b-waveshare-mega4": {
+    "label": "Pi 4B \u00b7 Waveshare PoE HAT (D) + Mega4",
+    "board": "pi4b",
+    "hat": "waveshare",
+    "hub": "mega4",
+    "parts": [
+      "pi4b-mega4-base",
+      "lid-pi4b",
+      "mega4-floor"
+    ],
+    "print_files": [
+      "pi4b-waveshare-base-mega4.3mf",
+      "pi4b-waveshare-lid.3mf",
+      "mega4-floor.3mf"
+    ],
+    "mmu_base": "pi4b-mega4-base-mmu"
+  },
+  "pi4b-waveshare": {
+    "label": "Pi 4B \u00b7 Waveshare PoE HAT (D)",
+    "board": "pi4b",
+    "hat": "waveshare",
+    "hub": "none",
+    "parts": [
+      "pi4b-base",
+      "lid-pi4b"
+    ],
+    "print_files": [
+      "pi4b-waveshare-base.3mf",
+      "pi4b-waveshare-lid.3mf"
+    ],
+    "mmu_base": "pi4b-base-mmu"
+  },
+  "pi4b-geeekpi-mega4": {
+    "label": "Pi 4B \u00b7 GeeekPi PoE HAT + Mega4",
+    "board": "pi4b",
+    "hat": "geeekpi",
+    "hub": "mega4",
+    "parts": [
+      "pi4b-geeekpi-mega4-base",
+      "lid-pi4b-geeekpi",
+      "mega4-floor"
+    ],
+    "print_files": [
+      "pi4b-geekpi-base-mega4.3mf",
+      "pi4b-geekpi-lid.3mf",
+      "mega4-floor.3mf"
+    ],
+    "mmu_base": "pi4b-geeekpi-mega4-base-mmu"
+  },
+  "pi4b-geeekpi": {
+    "label": "Pi 4B \u00b7 GeeekPi PoE HAT",
+    "board": "pi4b",
+    "hat": "geeekpi",
+    "hub": "none",
+    "parts": [
+      "pi4b-geeekpi-base",
+      "lid-pi4b-geeekpi"
+    ],
+    "print_files": [
+      "pi4b-geekpi-base.3mf",
+      "pi4b-geekpi-lid.3mf"
+    ],
+    "mmu_base": "pi4b-geeekpi-base-mmu"
+  },
+  "pi3b-plus-none-mega4": {
+    "label": "Pi 3B+ \u00b7 bare board + Mega4 (USB 2.0)",
+    "board": "pi3b-plus",
+    "hat": "none",
+    "hub": "mega4",
+    "parts": [
+      "pi3b-plus-mega4-base",
+      "lid-pi3b-plus",
+      "mega4-floor"
+    ],
+    "print_files": [
+      "pi3b+-waveshare-base-mega4.3mf",
+      "pi3b+-waveshare-lid.3mf",
+      "mega4-floor.3mf"
+    ],
+    "mmu_base": "pi3b-plus-mega4-base-mmu"
+  },
+  "pi3b-plus-none": {
+    "label": "Pi 3B+ \u00b7 bare board",
+    "board": "pi3b-plus",
+    "hat": "none",
+    "hub": "none",
+    "parts": [
+      "pi3b-plus-base",
+      "lid-pi3b-plus"
+    ],
+    "print_files": [
+      "pi3b+-waveshare-base.3mf",
+      "pi3b+-waveshare-lid.3mf"
+    ],
+    "mmu_base": "pi3b-plus-base-mmu"
+  },
+  "pi3b-plus-waveshare-mega4": {
+    "label": "Pi 3B+ \u00b7 Waveshare PoE HAT (D) + Mega4 (USB 2.0)",
+    "board": "pi3b-plus",
+    "hat": "waveshare",
+    "hub": "mega4",
+    "parts": [
+      "pi3b-plus-mega4-base",
+      "lid-pi3b-plus",
+      "mega4-floor"
+    ],
+    "print_files": [
+      "pi3b+-waveshare-base-mega4.3mf",
+      "pi3b+-waveshare-lid.3mf",
+      "mega4-floor.3mf"
+    ],
+    "mmu_base": "pi3b-plus-mega4-base-mmu"
+  },
+  "pi3b-plus-waveshare": {
+    "label": "Pi 3B+ \u00b7 Waveshare PoE HAT (D)",
+    "board": "pi3b-plus",
+    "hat": "waveshare",
+    "hub": "none",
+    "parts": [
+      "pi3b-plus-base",
+      "lid-pi3b-plus"
+    ],
+    "print_files": [
+      "pi3b+-waveshare-base.3mf",
+      "pi3b+-waveshare-lid.3mf"
+    ],
+    "mmu_base": "pi3b-plus-base-mmu"
+  },
+  "pi3b-plus-geeekpi-mega4": {
+    "label": "Pi 3B+ \u00b7 GeeekPi PoE HAT + Mega4 (USB 2.0)",
+    "board": "pi3b-plus",
+    "hat": "geeekpi",
+    "hub": "mega4",
+    "parts": [
+      "pi3b-plus-geeekpi-mega4-base",
+      "lid-pi3b-plus-geeekpi",
+      "mega4-floor"
+    ],
+    "print_files": [
+      "pi3b+-geekpi-base-mega4.3mf",
+      "pi3b+-geekpi-lid.3mf",
+      "mega4-floor.3mf"
+    ],
+    "mmu_base": "pi3b-plus-geeekpi-mega4-base-mmu"
+  },
+  "pi3b-plus-geeekpi": {
+    "label": "Pi 3B+ \u00b7 GeeekPi PoE HAT",
+    "board": "pi3b-plus",
+    "hat": "geeekpi",
+    "hub": "none",
+    "parts": [
+      "pi3b-plus-geeekpi-base",
+      "lid-pi3b-plus-geeekpi"
+    ],
+    "print_files": [
+      "pi3b+-geekpi-base.3mf",
+      "pi3b+-geekpi-lid.3mf"
+    ],
+    "mmu_base": "pi3b-plus-geeekpi-base-mmu"
+  }
+}

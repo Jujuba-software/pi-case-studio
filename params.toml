@@ -1,0 +1,16 @@
+# Dimensions are in millimeters. See module docstrings and docs for source data.
+[mesh]
+linear_tolerance = 0.04
+angular_tolerance = 0.12
+
+[p33]
+rise = 12.77
+ethernet_ceiling = 24.25
+usb_ceiling = 26.75
+
+[mega4]
+led_windows = true
+# Examples of fit adjustments
+# ext_width = 20.0
+# ext_height = 11.0
+# window_clearance = 0.5
