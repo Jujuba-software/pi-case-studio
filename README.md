@@ -136,7 +136,7 @@ with an error.
 
 ## Browser case generator
 
-The hosted build will be available on [Jujuba Software](https://jujubasoftware.com/open-source/hardware/raspberry-pi-case-studio/studio/).
+Open [Case Studio on Jujuba Software](https://jujubasoftware.com/open-source/hardware/raspberry-pi-case-studio/).
 
 To run it locally with Nix, run these commands from the repository root.
 
